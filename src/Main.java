@@ -53,49 +53,65 @@ public class Main {
     }
     public static void takeItemSearch(int index) {
         System.out.println("What is your name: ");
-        String name = input.nextLine();
+        String name = input.nextLine(); 
         String object = objects.get(index);
         Object takenObject = new Object(name, object);
         objectsBorrowed.add(takenObject);
         objects.remove(index);
-    } 
-
+    }
+ 
 
 
     // add the business items here:
     public static void addItemBus() {
+        input.nextLine(); // use this to fix null
 
+        System.out.println("Enter the name of the product: ");
+        String product = input.nextLine();
+
+        System.out.println("Enter price of the product: ");
+        int price = input.nextInt();
+
+        Object item = new Object(product, price);
+        products.add(item);
     }
+
     public static void changePriceBus() {
-        if (products.size() > 0) {
+        //System.out.println("Producstsasd are: " + products);
+       
+        if (!(products.isEmpty())) {  
+            input.nextLine();
             System.out.println("The current products are: " +products+ "\nWhat object are you changing the price of: ");
             String objectToChange = input.nextLine();
+            
             for (int i = 0; i < products.size(); i++) {
-                if (objectToChange.toLowerCase().equals(products.get(i).getObject())) {
+                System.out.println("Item to look for: " + objectToChange);
+                System.out.println("item found: " + products.get(i).getObject());
+                if (objectToChange.trim().equalsIgnoreCase(products.get(i).getObject().trim())) {
                     System.out.println("Object was found: " + products.get(i) + ". What will the new price be: ");
-                    products.get(i).changePrice(input.nextInt());
+                    int newPrice = input.nextInt();
+                    products.get(i).changePrice(newPrice);
                 }
                 else {
-                    System.out.println(".");
+                    System.out.println("item not found 0/"+i);
                 }
-            }
+            } 
             System.out.println("Price was changed succesfully");
         }
         else {
             System.out.println("There are no products in the system.");
-
         }
     }
 
 
-    // main code here
+    // main code here 
     public static void main(String[]args) {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Do you want to 1. Track objects for robotics, 2. Track pricing and inventory of products for business, 3. Expense tracking");
         int input = scanner.nextInt();
         if (input == 1) {
             int choice = 1;
-            while (choice != 3) {  
+            while (choice != 4) {  
                 System.out.println("Hello, and welcome to the inventory management system!\nDo you want to 1. Add an item, 2. Search for, then take an item, 3. See inventory or borrowed items inventory,  4. Exit");
                 choice = scanner.nextInt();
                 if (choice == 1) {
@@ -103,27 +119,48 @@ public class Main {
                 }
                 else if (choice == 2) {
                     searchItem();
-                }
+                } // show output for borrowed list and the item list
                 else if (choice == 3) {
                     System.out.println("Search in the items list or the borrowed items list? 1. Items, 2. Borrowed Items");
                     int items = scanner.nextInt();
                     if (items == 1) {
                         System.out.println("Items in list are: " + objects);
-                    }
+                    } 
                     else {
                         System.out.println("Borrowed items are: " + objectsBorrowed);
                     }
                 }
                 else if (choice == 4) {
                     System.out.println("exitting");
-                }
+                } 
                 else {
                     System.out.println("Invalid input");
                 }
             }
         }
         else if (input == 2) {
-
+            int choice = 1;
+            while (choice != 4) {
+                System.out.println("Do you want to 1. Add products to catalog, 2. Search and change price of product(s), 3. Look at the product catalog, 4. Exit");
+                choice = scanner.nextInt();
+                if (choice == 1 ) {
+                    addItemBus(); 
+                }
+                else if (choice == 2) { 
+                    changePriceBus();
+                }
+                else if (choice == 3) {
+                    System.out.println("Product catalog is: " + products);
+                }
+                else if (choice == 4) {
+                    System.out.println("Exitting..");
+                }
+                else { 
+                    System.out.println("input was invalid");
+                }
+            }
         }   
+
+
     }
 }
