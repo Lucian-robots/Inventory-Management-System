@@ -18,6 +18,9 @@ public class Object {
     public String getObject() {
         return object;
     }
+    public void changePrice(int tempPrice) {
+        this.price = tempPrice;
+    }
     public String toString() {
         return "Owner is " + owner + ", and they have the " + object;
     }
