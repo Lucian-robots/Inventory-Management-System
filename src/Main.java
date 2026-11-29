@@ -5,6 +5,7 @@ public class Main {
     public static ArrayList<Object> objectsBorrowed = new ArrayList<>();
     public static ArrayList<String> objects = new ArrayList<>();
     public static ArrayList<Object> products = new ArrayList<>();
+    public static ArrayList<expenses> expenses = new ArrayList<>();
     public static String object = "";
     public static Scanner input = new Scanner(System.in);
     
@@ -102,6 +103,75 @@ public class Main {
             System.out.println("There are no products in the system.");
         }
     }
+
+    public static void expensesDriver() {
+        Scanner scanner = new Scanner(System.in);
+        int choice = 1;
+        while (choice != 5) {
+            System.out.println("1. Add expense, 2. View expenses, 3. View totals, 4. Edit/delete, 5. Save and exit.");
+            choice = input.nextInt();
+            // make a new expense
+            if (choice == 1) {
+                System.out.println("What was the expense: ");
+                int price = scanner.nextInt();
+                System.out.println("Add a desc or click enter to not add one");
+                String desc = scanner.nextLine();
+                expenses e1 = new expenses(price, desc);
+                expenses.add(e1);
+            }
+            // look at expenses
+            else if (choice == 2) {
+                System.out.println("Expenses: " + expenses);
+            }
+            // calculate total
+            else if (choice == 3) {
+                int total = 0;
+                System.out.println("calculating total:");
+                for (int i = 0; i < expenses.size(); i++) {
+                    total= total + expenses.get(i).getExpense();
+                }
+                System.out.println("Total expenses: " + total); // total of all the expenses
+            }
+            // change expense price
+            else if (choice == 4) {
+                System.out.println("Do you want to edit or delete an expense 1. Edit, 2. Delete");
+                int editDelete = scanner.nextInt();
+                if (editDelete == 1) {
+                    System.out.println("The expenses are " + expenses);
+                    System.out.println("Which one do you want to change? 1-"+expenses.size());
+                    int numExpense = scanner.nextInt();
+                    numExpense -=1;
+                    System.out.println("Do you want to change the desc. or amount of money? 1. Description, 2. Amount of money ");
+                    int choice1 = scanner.nextInt();
+                    if (choice1 == 1) {
+                        System.out.println("Enter the new description: ");
+                        String newDesc = scanner.nextLine();
+                    }
+                    else {
+                        System.out.println("Enter the new amount of money, old amount was "+ expenses.get(numExpense));
+                        int newAmount = scanner.nextInt();
+                        expenses.get(numExpense).changeExpense(newAmount);
+                    }
+                }
+                else {
+                    System.out.println("Which expense do you want to get rid of: " + expenses);
+                    System.out.println("Which one do you want to change? 1-"+expenses.size());
+                    int index = scanner.nextInt();
+                    // index starts at 0, so remove 1
+                    index -=1;
+                    expenses.remove(index);
+                    // remove the thing
+                }
+            }
+            // save and write to a .txt file
+            else if (choice == 5) {
+                // read and write to a file 
+                System.out.println("Do you want to ");
+            }
+        }
+    }
+
+
 
 
     // main code here 
