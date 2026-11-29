@@ -4,7 +4,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Scanner;
+
+
 
 public class Main {
     public static ArrayList<Object> objectsBorrowed = new ArrayList<>();
@@ -214,21 +217,58 @@ public class Main {
             System.out.println("Could not save the expense" + e.getMessage());
         }
     }
-    public static ArrayList<String> daysToComplete = new ArrayList<>();
+    public static ArrayList<studyApp> studyTasks = new ArrayList<>();
     public static void studyDriver() {
         Scanner scanner = new Scanner(System.in);
         int total = 0;
         System.out.println("Welcome to the study app! Enter how many things you have to do: ");
         int numThingsToDo = scanner.nextInt();
         for (int i = 0; i < numThingsToDo; i++) {
-            System.out.println("Enter the amount of days until it is due: ");
+            System.out.println("Task #" + (i+1) + " Enter the amount of days until it is due: ");
             int daysLeft = scanner.nextInt();
+            System.out.println("What is the task: ");
+            scanner.nextLine();
+            String task = scanner.nextLine();
+            System.out.println("How many hours will it take: ");
+            scanner.nextInt();
+            double tempTime = input.nextInt();
+            studyApp s1 = new studyApp(daysLeft, task, tempTime);
+            studyTasks.add(s1);
         }
+        // sort them on time
+        studyTasks.sort(Comparator.comparingInt(studyApp::getDays));
+        System.out.println(studyTasks);
+        for (int z = 0; z < studyTasks.size(); z++) {
+            total +=studyTasks.get(z).getTime();
+        }
+        // find hours per day depending on weekend or weekday
+        double timePerWeekDay; 
+        double timePerWeekend;
+        double diffWeekWeekend;
+        System.out.println("What is the max amount of hours you could work on a weekday: ");
+        double maxPerWeekDay = scanner.nextDouble();
+        System.out.println("What is the max amount of hours you could work per weekend: ");
+        double maxPerWeekend = scanner.nextDouble();
+        // now find the work per day
+        if (maxPerWeekDay > maxPerWeekend) {
+            diffWeekWeekend = maxPerWeekDay - maxPerWeekend;
+        }
+        else {
+            diffWeekWeekend = maxPerWeekend - maxPerWeekDay;
+        }
+        // find if th daily average is above the max per whatever, then use the diffWeekWeekend thing to add to the other max to find the average time per day. Idk what im even doing anymore nightmare nightmare nightmare nightmare
+        double averageTime = total / 7;
+        if (maxPerWeekend < averageTime) {
+            
+        }
+        else if (maxPerWeekDay < averageTime) {
+            
+        }   
         
-        //  
+
     } 
 
-
+ 
     // main code here 
     public static void main(String[]args) {
         Scanner scanner = new Scanner(System.in);
@@ -240,7 +280,7 @@ public class Main {
                 System.out.println("Hello, and welcome to the inventory management system!\nDo you want to 1. Add an item, 2. Search for, then take an item, 3. See inventory or borrowed items inventory,  4. Exit");
                 choice = scanner.nextInt();
                 if (choice == 1) {
-                    addItem();
+                    addItem(); // 
                 }
                 else if (choice == 2) {
                     searchItem();
@@ -292,6 +332,7 @@ public class Main {
         }
         else if (input == 4) {
             System.out.println("Study planner app");
+            studyDriver();
         }
     }
 }

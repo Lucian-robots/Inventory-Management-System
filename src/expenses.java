@@ -17,6 +17,7 @@ public class expenses {
     public void changeDesc(String desc) {
         this.description = desc;
     }
+    @Override
     public String toString() {
         return description + " $" + expense;
     }
