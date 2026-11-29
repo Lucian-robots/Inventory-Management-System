@@ -2,8 +2,9 @@ public class Object {
     public String owner;
     public String object;
     public int price;
+    public String status;
     // this is for borrowing stuff
-    public Object(String tempName, String tempObject) {
+    public Object(String tempName, String tempObject, String status) {
         this.owner = tempName;
         this.object = tempObject;
     }
@@ -17,6 +18,12 @@ public class Object {
     }
     public String getObject() {
         return object;
+    }
+    public String getStatus() {
+        return status;
+    }
+    public void editStstus(String tempStatus) {
+        this.status = tempStatus;
     }
     public void changePrice(int tempPrice) {
         this.price = tempPrice;

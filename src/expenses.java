@@ -17,4 +17,7 @@ public class expenses {
     public void changeDesc(String desc) {
         this.description = desc;
     }
+    public String toString() {
+        return description + " $" + expense;
+    }
 }
