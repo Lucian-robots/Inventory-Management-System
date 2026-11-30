@@ -4,6 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Scanner;
 
@@ -220,7 +221,7 @@ public class Main {
     public static ArrayList<studyApp> studyTasks = new ArrayList<>();
     public static void studyDriver() {
         Scanner scanner = new Scanner(System.in);
-        int total = 0;
+        double total = 0;
         System.out.println("Welcome to the study app! Enter how many things you have to do: ");
         int numThingsToDo = scanner.nextInt();
         for (int i = 0; i < numThingsToDo; i++) {
@@ -230,8 +231,7 @@ public class Main {
             scanner.nextLine();
             String task = scanner.nextLine();
             System.out.println("How many hours will it take: ");
-            scanner.nextInt();
-            double tempTime = input.nextInt();
+            double tempTime = input.nextDouble();
             studyApp s1 = new studyApp(daysLeft, task, tempTime);
             studyTasks.add(s1);
         }
@@ -242,12 +242,12 @@ public class Main {
             total +=studyTasks.get(z).getTime();
         }
         // find hours per day depending on weekend or weekday
-        double timePerWeekDay; 
-        double timePerWeekend;
+        double timePerWeekDay = 0; 
+        double timePerWeekend = 0;
         double diffWeekWeekend;
-        System.out.println("What is the max amount of hours you could work on a weekday: ");
+        //System.out.println("What is the max amount of hours you could work on a weekday: ");
         double maxPerWeekDay = scanner.nextDouble();
-        System.out.println("What is the max amount of hours you could work per weekend: ");
+       // System.out.println("What is the max amount of hours you could work per weekend: ");
         double maxPerWeekend = scanner.nextDouble();
         // now find the work per day
         if (maxPerWeekDay > maxPerWeekend) {
@@ -256,83 +256,126 @@ public class Main {
         else {
             diffWeekWeekend = maxPerWeekend - maxPerWeekDay;
         }
+        // int
+        //System.out.println("diffWeekWeekend: " + diffWeekWeekend);
         // find if th daily average is above the max per whatever, then use the diffWeekWeekend thing to add to the other max to find the average time per day. Idk what im even doing anymore nightmare nightmare nightmare nightmare
+       // System.out.println("total: " + total);
+        //System.out.println("Max per weekday: " + maxPerWeekDay + "\nand make per Weekend" + maxPerWeekend);
         double averageTime = total / 7;
-        if (maxPerWeekend < averageTime) {
-            
+       // System.out.println("average time: " + averageTime);
+        if (maxPerWeekend < averageTime && maxPerWeekDay > averageTime) {
+            if ((maxPerWeekDay - averageTime) > diffWeekWeekend) {
+                timePerWeekDay = diffWeekWeekend + averageTime;
+                timePerWeekDay = averageTime;
+            }
+            else {
+                System.out.println("You have to add more time to your max per weekday. Restarting application....");
+                studyDriver();
+            }
         }
-        else if (maxPerWeekDay < averageTime) {
-            
-        }   
-        
-
+        else if (maxPerWeekend > averageTime && maxPerWeekDay < averageTime) {
+            if ((maxPerWeekend - averageTime) > diffWeekWeekend) {
+                timePerWeekend = diffWeekWeekend + averageTime;
+                timePerWeekDay = averageTime;
+            }
+            else {
+                System.out.println("You have to add more time to your max per weekend. Restarting application....");
+                studyDriver();
+            } 
+        }
+        else if (maxPerWeekend > averageTime && maxPerWeekDay > averageTime) {
+            timePerWeekend = averageTime;
+            timePerWeekDay = averageTime;
+        }
+        else {
+            System.out.println("You  don't have enough time twinyon");
+            studyDriver();
+        }
+        // "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+        ArrayList<String> days = new ArrayList<>(Arrays.asList("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"));
+        ArrayList<studyApp> doWhen = new ArrayList<>();
+        for (int i = 0; i < 7; i++) {
+            String day = days.get(i);
+            if (i > 0 && i < 5) {
+                studyApp s1 = new studyApp(day, timePerWeekDay);
+                doWhen.add(s1); 
+            }
+            else { 
+                studyApp s1 = new studyApp(day, timePerWeekend);
+                doWhen.add(s1);
+            }
+        }
+        System.out.println(doWhen);
     } 
 
  
     // main code here 
-    public static void main(String[]args) {
+    public static void main(String[]args) { 
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Do you want to 1. Track objects for robotics, 2. Track pricing and inventory of products for business, 3. Expense tracking, 4. Study planner app");
+        System.out.println("Welcome to the productibity hub! What app will you select? \nDo you want to 1. Track objects for robotics, 2. Track pricing and inventory of products for business, 3. Expense tracking, 4. Study planner app, 5. Exit program");
         int input = scanner.nextInt();
-        if (input == 1) {
-            int choice = 1;
-            while (choice != 4) { 
-                System.out.println("Hello, and welcome to the inventory management system!\nDo you want to 1. Add an item, 2. Search for, then take an item, 3. See inventory or borrowed items inventory,  4. Exit");
-                choice = scanner.nextInt();
-                if (choice == 1) {
-                    addItem(); // 
-                }
-                else if (choice == 2) {
-                    searchItem();
-                } // show output for borrowed list and the item list
-                else if (choice == 3) {
-                    System.out.println("Search in the items list or the borrowed items list? 1. Items, 2. Borrowed Items");
-                    int items = scanner.nextInt();
-                    if (items == 1) { 
-                        System.out.println("Items in list are: " + objects);
+        while (input != 5) {           
+            if (input == 1) {
+                int choice = 1;
+                while (choice != 4) { 
+                    System.out.println("Hello, and welcome to the inventory management system!\nDo you want to 1. Add an item, 2. Search for, then take an item, 3. See inventory or borrowed items inventory,  4. Exit");
+                    choice = scanner.nextInt();
+                    if (choice == 1) {
+                        addItem(); // 
+                    }
+                    else if (choice == 2) {
+                        searchItem();
+                    } // show output for borrowed list and the item list
+                    else if (choice == 3) {
+                        System.out.println("Search in the items list or the borrowed items list? 1. Items, 2. Borrowed Items");
+                        int items = scanner.nextInt();
+                        if (items == 1) { 
+                            System.out.println("Items in list are: " + objects);
+                        } 
+                        else {
+                            System.out.println("Borrowed items are: " + objectsBorrowed);
+                        }
+                    }
+                    else if (choice == 4) {
+                        System.out.println("exitting"); 
                     } 
                     else {
-                        System.out.println("Borrowed items are: " + objectsBorrowed);
+                        System.out.println("Invalid input");
                     }
                 }
-                else if (choice == 4) {
-                    System.out.println("exitting"); 
-                } 
-                else {
-                    System.out.println("Invalid input");
+            }
+            else if (input == 2) {
+                int choice = 1;
+                while (choice != 4) {
+                    System.out.println("Do you want to 1. Add products to catalog, 2. Search and change price of product(s), 3. Look at the product catalog, 4. Exit");
+                    choice = scanner.nextInt();
+                    if (choice == 1 ) {
+                        addItemBus(); 
+                    }
+                    else if (choice == 2) { 
+                        changePriceBus();
+                    }
+                    else if (choice == 3) {
+                        System.out.println("Product catalog is: " + products);
+                    }
+                    else if (choice == 4) {
+                        System.out.println("Exitting..");
+                    }
+                    else { 
+                        System.out.println("input was invalid");
+                    }
                 }
+            }   
+            else if (input == 3) {
+                // expense tracker
+                System.out.println("Expense tracker:\n");
+                expensesDriver();
+            }
+            else if (input == 4) {
+                System.out.println("Study planner app");
+                studyDriver();
             }
         }
-        else if (input == 2) {
-            int choice = 1;
-            while (choice != 4) {
-                System.out.println("Do you want to 1. Add products to catalog, 2. Search and change price of product(s), 3. Look at the product catalog, 4. Exit");
-                choice = scanner.nextInt();
-                if (choice == 1 ) {
-                    addItemBus(); 
-                }
-                else if (choice == 2) { 
-                    changePriceBus();
-                }
-                else if (choice == 3) {
-                    System.out.println("Product catalog is: " + products);
-                }
-                else if (choice == 4) {
-                    System.out.println("Exitting..");
-                }
-                else { 
-                    System.out.println("input was invalid");
-                }
-            }
-        }   
-        else if (input == 3) {
-            // expense tracker
-            System.out.println("Expense tracker:\n");
-            expensesDriver();
-        }
-        else if (input == 4) {
-            System.out.println("Study planner app");
-            studyDriver();
-        }
+        System.out.println("Application ended");
     }
 }
