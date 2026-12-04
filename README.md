@@ -4,6 +4,7 @@ Inventory Tracking App - you can enter items, take them out, check who is holdin
 Business app - enter products into a catalog, edit the price, see how many of each item there is
 Study app - enter how many things you have to do, how long it will take, the desc. then enter how many hours you can work during the week, and it will give you how much ime you have to work during the week to finish stuff based on priority.
 
+<img width="1162" height="202" alt="image" src="https://github.com/user-attachments/assets/7c0de3d8-daa0-407d-8154-1cb6eabd67de" />
 
 
 # Inventory Management System
