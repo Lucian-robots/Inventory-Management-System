@@ -20,6 +20,7 @@ A Java-based inventory management application.
 Java does not need to be installed to run the packaged app.
 
 If macOS blocks the launcher the first time, right-click `Run-InventoryManagementSystem.command`, choose **Open**, then confirm.
+If macOS still doesn't let it run then head to privacy and security in settings and launch the app from there
 
 ## Source code
 
